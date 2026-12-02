@@ -13,6 +13,7 @@ Use the [topic index](README.md) for current category descriptions. The examples
 - Put empirical studies of what happens in an order book in Market Microstructure. Put work on which order, quote, or execution policy to choose in Market Making and Execution.
 - Put signal design and strategy evaluation in Quantitative Models and Strategies. Put work on arbitrage as a consequence of market design, price discrepancies, or price efficiency in Exchange Design and Market Efficiency.
 - Put venue rules and incentive design in Exchange Design and Market Efficiency. Put matching engine implementation, feed handling, and latency engineering in Low-Latency Trading Systems. Use `hft`, `limit-order-book`, or `decentralized-exchange` as tags when they add a useful way to find the work.
+- Use Retail Trading and Internalization for work centered on identifying retail order flow, measuring retail execution quality, or understanding internalization.
 - Use this repository when a trading or market-design question drives the contribution, including applications of machine learning to trading. Use `machine-learning-research` when the main contribution is a general learning method or ML system.
 
 ## Dynamic Taxonomy Management
@@ -96,7 +97,7 @@ Use one `###` heading per resource under `## Resources`. Keep entries newest yea
 ```
 
 - **Title, DOI, and category.** The title link is the paper link. When it points to `doi.org`, that URL records the DOI. The category is determined by the containing directory.
-- **Type.** Use `Journal article`, `Conference paper`, `Preprint`, `Working paper`, `Technical report`, `Thesis`, `Technical article`, or, when the scholarly publication format cannot be determined, `Research paper`. An invited talk or workshop presentation is insufficient evidence of publication in proceedings.
+- **Type.** Use `Journal article`, `Conference paper`, `Preprint`, `Working paper`, `Technical report`, `Thesis`, `Technical article`, `Book`, `Course notes`, or, when the scholarly publication format cannot be determined, `Research paper`. An invited talk or workshop presentation is insufficient evidence of publication in proceedings.
 - **Review and format.** Add `Review: Peer-reviewed` only when verified for the published work or track. Use `Review: Not peer-reviewed` when verified and material. A preprint or working-paper designation describes the cited version. Add `Format: Survey` for surveys or review papers regardless of their publication type. This field describes the work's purpose and is independent of its review status.
 - **Access and versions.** Use `PDF · version of record`, `PDF · accepted manuscript`, `PDF · preprint`, or `PDF · working paper` when confirmed. Use `PDF` when the identity is clear but the version is unspecified. If the public copy has only a stable landing page, use `Open copy` with the version when known. Keep earlier IDs or DOI links in `Versions` when they help identify or locate another version.
 - **Code.** Check that the repository belongs to the authors, their institution, or the official project. Label a relevant independent implementation `Third-party implementation`.

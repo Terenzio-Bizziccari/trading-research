@@ -5,6 +5,7 @@ A curated collection of research papers and technical resources on algorithmic a
 ## Topics
 
 - [Market Microstructure](topics/market-microstructure/README.md) — Price formation, limit order books, order flow, liquidity, and empirical market behavior.
+  - [Retail Trading and Internalization](topics/market-microstructure/retail-trading-and-internalization/README.md)
 - [Market Making and Execution](topics/market-making-and-execution/README.md) — Quoting, inventory control, order placement, routing policies, and execution costs.
 - [Quantitative Models and Strategies](topics/quantitative-models-and-strategies/README.md) — Trading signals, statistical and quantitative models, portfolio construction for trading strategies, and strategy evaluation.
 - [Exchange Design and Market Efficiency](topics/exchange-design-and-market-efficiency/README.md) — Matching and auction rules, centralized and decentralized exchange mechanisms, price efficiency, and arbitrage.
