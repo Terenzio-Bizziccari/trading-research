@@ -2,18 +2,41 @@
 
 ## Scope and structure
 
-Write catalog prose in English, preserving the original spelling of bibliographic titles, names, and venues. The root `README.md` is the category index. Each `topics/<lower-kebab-case>/README.md` is the authoritative list for one category. Keep one Markdown entry per work and one primary category per entry. Use tags for secondary topics. Add a category only when a distinct body of material warrants one, then update the root index and the category guidance in this file together.
+Write catalog prose in English, preserving the original spelling of bibliographic titles, names, and venues. The root `README.md` is the category index. Keep categories and subcategories under `topics/`, with lowercase kebab-case path segments and a `README.md` for each category. That file is the authoritative list for the works assigned to the category and links to any subcategories. Keep one Markdown entry per work and one primary category per entry. Use tags for secondary topics.
 
 Follow the same entry format, labels, source hierarchy, and PDF policy in both research repositories. Markdown is the only catalog source. Revisit structured data when a concrete need arises, such as recurring citation exports or filtering across categories. If that need arises, keep one authoritative source and generate other views from it. Add narrow validation or link-checking automation only when recurring maintenance justifies it. Treat metadata API results as leads that require source verification.
 
 ### Category boundaries
 
-Use the [topic index](README.md) for category descriptions and apply these boundaries when a work could fit several topics.
+Use the [topic index](README.md) for current category descriptions. The examples below illustrate how to distinguish nearby topics. Keep them aligned with the taxonomy as it evolves.
 
 - Put empirical studies of what happens in an order book in Market Microstructure. Put work on which order, quote, or execution policy to choose in Market Making and Execution.
 - Put signal design and strategy evaluation in Quantitative Models and Strategies. Put work on arbitrage as a consequence of market design, price discrepancies, or price efficiency in Exchange Design and Market Efficiency.
 - Put venue rules and incentive design in Exchange Design and Market Efficiency. Put matching engine implementation, feed handling, and latency engineering in Low-Latency Trading Systems. Use `hft`, `limit-order-book`, or `decentralized-exchange` as tags when they add a useful way to find the work.
 - Use this repository when a trading or market-design question drives the contribution, including applications of machine learning to trading. Use `machine-learning-research` when the main contribution is a general learning method or ML system.
+
+## Dynamic Taxonomy Management
+
+Treat the existing categories and directories as a starting point. Whenever processing `INBOX.md` or adding resources directly, evaluate how well the taxonomy fits the incoming works and the existing catalog.
+
+### Classification principles
+
+- Classify each resource by its primary scientific or technical contribution. Create a category for a relevant, sufficiently distinct research area when the existing taxonomy cannot represent it adequately. A single publication can justify a new category when the area has reasonable potential for future growth.
+- Use tags for secondary topics and interdisciplinary connections. Keep each work in a single primary category.
+- Use established academic and technical terminology. Preserve meaningful distinctions, keep nesting shallow, and avoid fragmenting related work.
+- Include relevant adjacent and interdisciplinary research. Report genuinely out-of-scope resources as unresolved with a reason. Keep such items in the inbox when submitted there.
+
+### Structural consistency
+
+- Update the root `README.md`, all affected thematic indexes, and any affected category guidance in this file. Update internal links, directory references, and navigation to and from any subcategories.
+- Preserve existing works, metadata, and descriptions during a reorganization. Compare the entries before and after the change to verify that no resource has been lost or duplicated.
+- Keep established paths stable wherever practical to minimize broken external links. Follow the shared naming, Markdown formatting, and navigation conventions across both repositories. Let each taxonomy evolve with its own literature.
+
+### Autonomous decision-making
+
+Make justified taxonomy changes without asking for approval for each change. You may create categories and subcategories, rename or reorganize directories, split broad categories, merge overlapping categories, and move cataloged resources. Base each change on the collected literature and a concrete improvement to classification, discoverability, or long-term maintenance.
+
+After each inbox-processing operation, include a section titled **Taxonomy Changes** in the summary. List changes and briefly explain why each was made. If the taxonomy stayed the same, write “No taxonomy changes.”
 
 ## Public repository
 
@@ -27,7 +50,7 @@ The repository license covers only original content for which the repository own
 2. Verify the title, full author list and order, bibliographic year, venue or host series, resource type, and DOI against the publisher, official proceedings, or issuing institution. Consult the DOI registration record (such as Crossref or DataCite) when useful. For unpublished material, verify against the original deposit or issuing institution. Use the year attached to the version being cited and the venue's recommended citation when online and issue dates differ. Omit unverified optional fields. Report ambiguous matches and hold any entry whose identity cannot be confirmed.
 3. Look for an authorized, freely accessible copy. Check candidate versions against the title, authors, abstract or contribution, and any explicit DOI, journal reference, or version relationship. Open the landing page and verify that any PDF is the full text of the matched work and is accessible without payment or sign-in. Prefer the version of record, then the accepted manuscript, then the verified preprint or working paper. Use an official host and label the exact version when known. A stable open landing page can be more durable than a direct download.
 4. Check for duplicates across all category files and in the companion repository where available. Resolve DOI URLs, remove resolver prefixes, and compare DOIs case-insensitively. Compare base arXiv IDs without trailing version suffixes. Also compare normalized titles and author surnames. Treat matching titles as leads and confirm the authors and work. Different DOIs can represent versions of the same work, while a substantially extended paper with a distinct contribution can warrant its own entry. When a preprint is published, update the existing entry to the version of record and retain a useful verified open or identifier link to the earlier version. If the identity remains unclear, flag the ambiguity before merging.
-5. Choose the category that best matches the main contribution. For work relevant to both repositories, place the entry where the contribution fits best. Use a cross-reference when helpful and the link works for the intended readers. Write an original, neutral description of the contribution in one or two sentences. Use only material you can verify, and keep claims within what you read.
+5. Choose the category that best matches the main contribution and apply the [dynamic taxonomy rules](#dynamic-taxonomy-management). For work relevant to both repositories, place the entry where the contribution fits best. Use a cross-reference when helpful and the link works for the intended readers. Write an original, neutral description of the contribution in one or two sentences. Use only material you can verify, and keep claims within what you read.
 
 ## Processing the inbox
 
@@ -37,7 +60,7 @@ Process `INBOX.md` only when the user explicitly asks to process it. Apply the r
 2. Apply the intake, source and access, classification, entry-format, and duplicate-checking rules in this guide. Check against the existing catalog and against works already resolved in the same batch. A verified publication can be cataloged without a PDF link.
 3. Remove a new item from the inbox once its catalog entry has been written and checked. Remove a duplicate once you have identified its existing catalog entry, including when you update that entry to a verified published version. If an item belongs in the companion repository and its catalog cannot be updated within the request, keep it in the inbox and explain where it belongs. Before saving, reread the inbox and apply changes only to inputs that still match what you processed.
 4. Keep each unresolved item with its original input and a short English note beginning with `Unresolved —`. Give the concrete reason, such as an inaccessible PDF, multiple plausible title matches, or insufficient evidence to identify the work. On retry, update the existing note and remove it along with the item if resolved.
-5. At the end of each run, report **Added**, **Duplicates**, and **Unresolved**, with counts and a list for each. Name the destination or existing category for added works and duplicates, mention any version updates, and give the reason for each unresolved item. Report zero for any empty group.
+5. At the end of each run, report **Added**, **Duplicates**, and **Unresolved**, with counts and a list for each. Name the destination or existing category for added works and duplicates, mention any version updates, and give the reason for each unresolved item. Report zero for any empty group. Include the **Taxonomy Changes** section described in the taxonomy rules.
 
 ## Source and access policy
 
